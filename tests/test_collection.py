@@ -44,6 +44,11 @@ def test_collection_preserves_index_price_and_receipt_time(ticker):
     [
         ('{"error":{"code":-32602}}', 200, DeribitError),
         ('{"error":{"code":10028}}', 200, TemporaryDeribitError),
+        ('{"error":{"code":13028}}', 200, TemporaryDeribitError),
+        ('{"error":{"code":10066}}', 200, TemporaryDeribitError),
+        ('{"error":{"code":10028}}', 400, TemporaryDeribitError),
+        ('{"error":{"code":-32602}}', 400, DeribitError),
+        ('{"result":{"index_price":10}}', 400, DeribitError),
         ("", 429, TemporaryDeribitError),
         ("", 503, TemporaryDeribitError),
         ("", 403, DeribitError),
